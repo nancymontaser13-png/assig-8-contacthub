@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ContactHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="icon logo"><i class="fa-solid fa-address-book"></i></span>
+      <div><h1>Contact<span>Hub</span></h1><p>Smart Contact Manager</p></div>
+    </div>
+    <nav>
+      <button class="primary" id="addBtn"><i class="fa-solid fa-plus"></i> Add Contact</button>
+      <button class="ghost" aria-label="Notifications"><i class="fa-solid fa-bell"></i></button>
+      <button class="ghost" aria-label="Settings"><i class="fa-solid fa-gear"></i></button>
+      <span class="icon avatar"><i class="fa-solid fa-user"></i></span>
+    </nav>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><span class="icon s-total"><i class="fa-solid fa-user-group"></i></span><div><small>TOTAL</small><b id="statTotal">0</b></div></div>
+    <div class="stat"><span class="icon s-fav"><i class="fa-solid fa-star"></i></span><div><small>FAVORITES</small><b id="statFav">0</b></div></div>
+    <div class="stat"><span class="icon s-emg"><i class="fa-solid fa-heart-pulse"></i></span><div><small>EMERGENCY</small><b id="statEmg">0</b></div></div>
+  </div>
+
+  <main>
+    <section>
+      <h2>All Contacts</h2>
+      <p class="muted">Manage and organize your <span id="count">0</span> contacts</p>
+      <label class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="search" type="search" placeholder="Search by name, phone, or email...">
+      </label>
+      <div id="list"></div>
+    </section>
+
+    <aside>
+      <div class="panel fav">
+        <div class="panel-head">
+          <span class="icon"><i class="fa-solid fa-star"></i></span>
+          <div><h3>Favorites</h3><p>Quick access to starred contacts</p></div>
+        </div>
+        <ul id="favList"></ul>
+      </div>
+      <div class="panel emg">
+        <div class="panel-head">
+          <span class="icon"><i class="fa-solid fa-heart-pulse"></i></span>
+          <div><h3>Emergency</h3><p>Important contacts for urgent calls</p></div>
+        </div>
+        <ul id="emgList"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="dialog">
+    <form id="form">
+      <div class="dlg-head">
+        <h3 id="formTitle">Add New Contact</h3>
+        <button type="button" class="ghost" id="closeBtn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="dlg-body">
+        <div class="photo">
+          <span class="icon photo-circle" id="photoPreview"><i class="fa-solid fa-user"></i></span>
+          <button type="button" class="soft" id="photoBtn"><i class="fa-solid fa-camera"></i> Change Photo</button>
+          <input type="file" id="photoInput" accept="image/*" hidden>
+        </div>
+        <label>Full Name <em>*</em><input name="name" placeholder="Enter full name" required></label>
+        <label>Phone Number <em>*</em><input name="phone" type="tel" placeholder="e.g., 01012345678" required pattern="[0-9+\- ]{7,20}"></label>
+        <label>Email Address<input name="email" type="email" placeholder="name@example.com"></label>
+        <label>Address<input name="address" placeholder="Enter address"></label>
+        <label>Group
+          <select name="group">
+            <option value="">Select a group</option>
+            <option>Family</option><option>Friends</option><option>Work</option><option>Other</option>
+          </select>
+        </label>
+        <label>Notes<textarea name="notes" rows="3" placeholder="Add notes about this contact"></textarea></label>
+        <div class="checks">
+          <label class="check"><input name="fav" type="checkbox"> <i class="fa-solid fa-star on-fav"></i> Favorite</label>
+          <label class="check"><input name="emg" type="checkbox"> <i class="fa-solid fa-heart-pulse on-emg"></i> Emergency</label>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="soft" id="cancel">Cancel</button>
+        <button class="primary"><i class="fa-solid fa-check"></i> Save Contact</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
